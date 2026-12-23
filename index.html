@@ -1,46 +1,431 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Beautiful Website</title>
-  <style>
-    body {
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 40px 15px;
-      color: #ffffff;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
 
-    .box {
-      background: white;
-      color: #444;
-      padding: 30px;
-      border-radius: 20px;
-      max-width: 450px;
-      margin: auto;
-    }
+<style>
+* {box-sizing:border-box}
 
-    h1 {
-      color: #e75480;
-    }
+body {
+  margin:0;
+  font-family:Georgia,serif;
+  color:white;
+  text-align:center;
+  background:radial-gradient(ellipse at top,#182b55,#080d20 75%);
+  overflow-x:hidden;
+}
 
-    button {
-      background: #e75480;
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 20px;
-    }
-  </style>
+canvas {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+
+main {position:relative;z-index:1}
+
+section {
+  padding:65px 18px;
+  max-width:850px;
+  margin:auto;
+}
+
+.gold {color:#ffd77a}
+
+h1 {
+  font-size:clamp(42px,10vw,76px);
+  color:#ffda85;
+  text-shadow:0 0 25px #d99b36;
+  margin:15px 0;
+}
+
+h2 {color:#ffda85;font-size:30px}
+
+p {line-height:1.7;color:#e4e8f5}
+
+button {
+  background:linear-gradient(135deg,#ffe4a0,#c58b2b);
+  color:#17213b;
+  border:0;
+  border-radius:30px;
+  padding:13px 24px;
+  margin:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover {transform:scale(1.05)}
+
+.hero {padding-top:100px;min-height:90vh}
+
+.subtitle {
+  letter-spacing:4px;
+  color:#ffe3a3;
+  font-size:13px;
+}
+
+.panel {
+  background:#ffffff10;
+  border:1px solid #e9bd6b66;
+  border-radius:22px;
+  padding:25px;
+  margin:20px auto;
+  backdrop-filter:blur(8px);
+}
+
+#countdown {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:30px 0;
+}
+
+.time {
+  background:#ffffff14;
+  border:1px solid #f5d38a;
+  border-radius:15px;
+  padding:15px;
+  min-width:75px;
+}
+
+.time strong {
+  display:block;
+  font-size:27px;
+  color:#ffda85;
+}
+
+input,textarea {
+  width:100%;
+  max-width:450px;
+  padding:13px;
+  margin:8px;
+  border-radius:12px;
+  border:1px solid #e9bd6b;
+  background:#111d37;
+  color:white;
+  font-size:15px;
+}
+
+.gifts {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:14px;
+}
+
+.gift {
+  padding:22px 8px;
+  background:#ffffff12;
+  border:1px solid #e9bd6b66;
+  border-radius:18px;
+  cursor:pointer;
+  font-size:38px;
+}
+
+.gift p {font-size:13px}
+
+#giftMessage,#secretMessage {
+  color:#ffda85;
+  font-size:19px;
+  margin-top:20px;
+}
+
+.memory {
+  border:1px dashed #e9bd6b;
+  padding:25px;
+  border-radius:18px;
+}
+
+#preview {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:15px;
+}
+
+#preview img {
+  width:100%;
+  border-radius:12px;
+}
+
+footer {
+  padding:30px;
+  color:#c5cce0;
+}
+</style>
 </head>
+
 <body>
-  <div class="box">
-    <h1>Welcome to My Website ❤️</h1>
-    <p>Hello everyone! Welcome to my beautiful website.</p>
-    <p>Thank you for visiting!</p>
-    <button onclick="alert('Thank you for visiting!')">
-      Click Me
-    </button>
+
+<canvas id="fireworks"></canvas>
+
+<main>
+
+<section class="hero">
+  <p class="subtitle">A NEW BEGINNING • A NEW DREAM</p>
+  <h1>Happy New Year<br>2027 ✨</h1>
+  <p>May your life sparkle with happiness, love and endless beautiful moments.</p>
+  <button onclick="document.getElementById('count').scrollIntoView({behavior:'smooth'})">
+    Let's Celebrate 🎆
+  </button>
+  <p class="gold">✦ ✧ ✦ ✧ ✦</p>
+</section>
+
+<section id="count">
+  <div class="panel">
+    <h2>Countdown to 2027 ⏳</h2>
+    <p>A brand new chapter is waiting!</p>
+    <div id="countdown">
+      <div class="time"><strong id="days">00</strong>Days</div>
+      <div class="time"><strong id="hours">00</strong>Hours</div>
+      <div class="time"><strong id="minutes">00</strong>Minutes</div>
+      <div class="time"><strong id="seconds">00</strong>Seconds</div>
+    </div>
   </div>
+</section>
+
+<section>
+  <h2>A Little Secret For You 💌</h2>
+  <div class="panel">
+    <p>Some beautiful words are waiting to be discovered...</p>
+    <button onclick="showSecret()">Open Secret Message 💗</button>
+    <div id="secretMessage"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Open Your Digital Gifts 🎁</h2>
+  <p>Choose any gift to discover your surprise!</p>
+  <div class="gifts">
+    <div class="gift" onclick="openGift(0)">🎀<p>Gift One</p></div>
+    <div class="gift" onclick="openGift(1)">🎁<p>Gift Two</p></div>
+    <div class="gift" onclick="openGift(2)">💝<p>Gift Three</p></div>
+  </div>
+  <div id="giftMessage"></div>
+</section>
+
+<section>
+  <h2>Make A Wish ✨</h2>
+  <div class="panel">
+    <p>Close your eyes, think of something beautiful and write your wish.</p>
+    <input id="wish" placeholder="Write your New Year wish...">
+    <br>
+    <button onclick="makeWish()">Send My Wish 🌟</button>
+    <p id="wishResult"></p>
+  </div>
+</section>
+
+<section>
+  <h2>Beautiful Memories 📸</h2>
+  <div class="memory">
+    <p>Add your favourite photos to create a little memory gallery.</p>
+    <input type="file" id="photos" accept="image/*" multiple>
+    <div id="preview"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Let's Add Some Music 🎵</h2>
+  <div class="panel">
+    <p>Play a little celebration melody while exploring!</p>
+    <button id="musicButton" onclick="toggleMusic()">▶ Play Music</button>
+  </div>
+</section>
+
+<section>
+  <h2>Cheers To 2027 🥂</h2>
+  <p>New dreams, new hopes, new adventures and countless reasons to smile.</p>
+  <h1>2027 ✨</h1>
+  <p class="gold">Made with love ❤️</p>
+</section>
+
+</main>
+
+<footer>
+  Happy New Year 2027 • Wishing happiness to everyone 🌙
+</footer>
+
+<script>
+// COUNTDOWN
+function updateCountdown() {
+  const target = new Date("January 1, 2027 00:00:00").getTime();
+  const distance = target - Date.now();
+
+  if (distance <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<h2>🎉 Happy New Year 2027! 🎉</h2>";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+  document.getElementById("hours").textContent =
+    Math.floor(distance / 3600000) % 24;
+  document.getElementById("minutes").textContent =
+    Math.floor(distance / 60000) % 60;
+  document.getElementById("seconds").textContent =
+    Math.floor(distance / 1000) % 60;
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// SECRET MESSAGES
+const secrets = [
+  "You are someone's reason to smile. Never forget that. ❤️",
+  "May 2027 bring you the love you have always dreamed of. 💗",
+  "You deserve beautiful days, peaceful nights and endless happiness. ✨",
+  "A new year means another chance to make your dreams come true. 🌙"
+];
+
+function showSecret() {
+  const message = secrets[Math.floor(Math.random()*secrets.length)];
+  document.getElementById("secretMessage").textContent = message;
+}
+
+// DIGITAL GIFTS
+const gifts = [
+  "🎀 Your gift is a year full of beautiful surprises!",
+  "💖 Your gift is endless love and happiness!",
+  "🌟 Your gift is the courage to chase every dream!"
+];
+
+function openGift(i) {
+  document.getElementById("giftMessage").textContent = gifts[i];
+}
+
+// WISHES
+function makeWish() {
+  const wish = document.getElementById("wish").value.trim();
+  if(!wish) {
+    document.getElementById("wishResult").textContent =
+      "Write a wish first! 💫";
+    return;
+  }
+  document.getElementById("wishResult").textContent =
+    "Your wish is precious! May it come true. ✨❤️";
+  document.getElementById("wish").value = "";
+}
+
+// PHOTO PREVIEW
+document.getElementById("photos").addEventListener("change",function(e) {
+  const preview = document.getElementById("preview");
+  preview.innerHTML = "";
+  Array.from(e.target.files).forEach(file => {
+    if(!file.type.startsWith("image/")) return;
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    preview.appendChild(img);
+  });
+});
+
+// BACKGROUND MELODY (GENERATED)
+let audioContext;
+let musicTimer;
+let playing = false;
+let noteIndex = 0;
+
+function toggleMusic() {
+  const button = document.getElementById("musicButton");
+
+  if(playing) {
+    clearInterval(musicTimer);
+    playing = false;
+    button.textContent = "▶ Play Music";
+    return;
+  }
+
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if(!Audio) {
+    alert("Your browser does not support background music.");
+    return;
+  }
+
+  audioContext = audioContext || new Audio();
+  audioContext.resume();
+  playing = true;
+  button.textContent = "⏸ Pause Music";
+
+  const notes = [523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5];
+
+  function playNote() {
+    if(!playing) return;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = notes[noteIndex % notes.length];
+    gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.08,audioContext.currentTime+0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.65);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+0.7);
+    noteIndex++;
+  }
+
+  playNote();
+  musicTimer = setInterval(playNote,650);
+}
+
+// FIREWORKS
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth * devicePixelRatio;
+  canvas.height = window.innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resize();
+window.addEventListener("resize",resize);
+
+function burst() {
+  const x = Math.random()*window.innerWidth;
+  const y = Math.random()*window.innerHeight*0.65;
+  const colors = ["#ffd76a","#ffffff","#ffb84d","#e6a6ff"];
+
+  for(let i=0;i<65;i++) {
+    const angle = Math.PI*2*i/65;
+    const speed = Math.random()*4+1;
+    particles.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      life:75,
+      color:colors[Math.floor(Math.random()*colors.length)]
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+  particles.forEach((p,i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.life--;
+    ctx.globalAlpha = Math.max(0,p.life/75);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2,0,Math.PI*2);
+    ctx.fill();
+    if(p.life<=0) particles.splice(i,1);
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+
+animate();
+setInterval(burst,1200);
+</script>
+
 </body>
 </html>
